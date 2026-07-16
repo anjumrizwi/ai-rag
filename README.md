@@ -56,4 +56,4 @@ The web app runs at `http://localhost:5252/` with:
 ## Notes
 
 - `chroma_db/`, `.venv/`, and `docs/` are gitignored — the vector store and source documents are local-only and not committed.
-- `rag_pipeline.py` references a `techcorp_docs` collection name (differs from the `docs` collection used elsewhere) and an `openai` import not listed in `requirements.txt` — it's a standalone demo script, not part of the main app flow.
+- `rag_pipeline.py` references a `docs` collection name (differs from the `docs` collection used elsewhere) and an `openai` import not listed in `requirements.txt` — it's a standalone demo script, not part of the main app flow.

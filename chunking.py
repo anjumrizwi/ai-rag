@@ -21,13 +21,13 @@ def chunk_text(text, size=500, overlap=100):
     return chunks
 
 # Process sample document
-sample_doc = """TechCorp Pet Policy: 
-Employees may bring pets to the office on Fridays. 
+sample_doc = """Ticket Policy: 
+Passenger may bring pets to the train on Fridays. 
 Dogs must be well-behaved and vaccinated. 
 The CEO's golden retriever is the office mascot.
 
-Remote Work Policy:
-Employees can work remotely up to 3 days per week.
+Haj pilgrim Policy:
+Haji can work remotely up to 3 days per week.
 Core hours are 10 AM - 3 PM in your local timezone.
 All meetings should be recorded for async collaboration.
 

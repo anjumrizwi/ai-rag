@@ -8,8 +8,8 @@ print(" Brain loaded! 90M parameters ready!\n")
 
 # TechCorp test sentences
 sentences = [
-    "Dogs are allowed in the office on Fridays",
-    "Pets can come to work on Furry Fridays",
+    "Dogs are not allowed in the office on Fridays",
+    "Pets can not come to work on Furry Fridays",
     "Remote work policy allows 3 days from home"
 ]
 

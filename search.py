@@ -2,7 +2,7 @@ import chromadb
 from sentence_transformers import SentenceTransformer
 from pathlib import Path
 
-print(" TECHCORP SEMANTIC SEARCH ENGINE")
+print(" MY SEMANTIC SEARCH ENGINE")
 print("="*50)
 
 # Initialize

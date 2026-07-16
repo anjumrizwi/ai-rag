@@ -3,7 +3,7 @@ from sentence_transformers import SentenceTransformer
 import openai
 import os
 
-print(" TECHCORP RAG PIPELINE TEST")
+print(" My RAG PIPELINE TEST")
 print("="*50)
 
 # Initialize all systems
@@ -43,9 +43,9 @@ def test_rag_pipeline(question):
 
     # Simulated response
     if "benefits" in question.lower():
-        answer = "Based on TechCorp documents: Employees enjoy comprehensive health insurance, 401k matching up to 6%, unlimited PTO, and professional development budgets."
+        answer = "Based on My documents: Passenger enjoy comprehensive health insurance, 401k matching up to 6%, unlimited PTO, and professional development budgets."
     else:
-        answer = f"Based on the retrieved TechCorp documents, here's the answer to '{question}'..."
+        answer = f"Based on the retrieved My documents, here's the answer to '{question}'..."
 
     print("   Response generated!")
 
