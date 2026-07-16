@@ -1,0 +1,10 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+    <PackageReference Include="Microsoft.ML.Tokenizers" />
+    <PackageReference Include="PdfPig" />
+  </ItemGroup>
+  <!-- Default compile items are enabled; no explicit Compile entries required for new files. -->
+
+</Project>

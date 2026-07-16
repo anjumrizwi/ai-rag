@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChunkingDemo/ChunkingDemo.csproj" />
+    <Project Path="src/EmbeddingsDemo/EmbeddingsDemo.csproj" />
+    <Project Path="src/IngestDocuments/IngestDocuments.csproj" />
+    <Project Path="src/InitVectorDb/InitVectorDb.csproj" />
+    <Project Path="src/RagPipeline.Core/RagPipeline.Core.csproj" />
+    <Project Path="src/RagPipeline.Web/RagPipeline.Web.csproj" />
+    <Project Path="src/RagPipelineDemo/RagPipelineDemo.csproj" />
+    <Project Path="src/SearchDemo/SearchDemo.csproj" />
+  </Folder>
+</Solution>

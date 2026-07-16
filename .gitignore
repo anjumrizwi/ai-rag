@@ -4,3 +4,10 @@ __pycache__/
 chroma_db/
 .env
 docs/
+
+# .NET
+dotnet/**/bin/
+dotnet/**/obj/
+dotnet/**/models/
+dotnet/.vs/
+dotnet/**/*.csproj.user

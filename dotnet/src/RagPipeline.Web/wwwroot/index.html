@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic Search in Action</title>
+  <style>
+    :root {
+      --bg-1: #fdf8ef;
+      --bg-2: #f4efe2;
+      --text: #1f1a14;
+      --muted: #5c5248;
+      --card: #fffdf8;
+      --accent: #0f766e;
+      --accent-2: #b45309;
+      --border: #e9dfcd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+      color: var(--text);
+      background: linear-gradient(140deg, var(--bg-1), var(--bg-2));
+      min-height: 100dvh;
+      padding: 24px;
+    }
+    .shell {
+      width: min(900px, 100%);
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 28px rgba(10, 20, 40, 0.08);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      line-height: 1.2;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      background: linear-gradient(140deg, var(--accent), #0a5e57);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .status {
+      margin-top: 14px;
+      color: var(--muted);
+      min-height: 22px;
+    }
+    .answer {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .results {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .result {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+    .preview {
+      margin: 0;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #e6f4f2;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 700px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <main class="card">
+      <h1>Semantic Search in Action</h1>
+      <p>Ask a question and retrieve the most semantically similar passages from your vector store.</p>
+
+      <div class="controls">
+        <input id="query" type="text" placeholder="Try: What is the journey date of BLR to deoghar?" />
+        <button id="searchBtn" type="button">Run Search</button>
+        <button id="askBtn" type="button">Ask Question</button>
+      </div>
+
+      <div class="status" id="status">Ready.</div>
+      <div class="answer" id="answer" hidden></div>
+      <div class="results" id="results"></div>
+      <span class="badge">Collection: docs | Model: all-MiniLM-L6-v2</span>
+    </main>
+  </div>
+
+  <script>
+    const queryInput = document.getElementById('query');
+    const searchBtn = document.getElementById('searchBtn');
+    const askBtn = document.getElementById('askBtn');
+    const statusEl = document.getElementById('status');
+    const answerEl = document.getElementById('answer');
+    const resultsEl = document.getElementById('results');
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function renderResults(items) {
+      if (!items.length) {
+        resultsEl.innerHTML = '<div class="result"><p class="preview">No matching content found.</p></div>';
+        return;
+      }
+
+      resultsEl.innerHTML = items.map((item) => {
+        const score = item.score === null ? 'n/a' : `${Math.round(item.score * 100)}%`;
+        return `
+          <article class="result">
+            <div class="meta">
+              <span>#${item.rank} | ${escapeHtml(item.category)} / ${escapeHtml(item.file)}</span>
+              <span>Score: ${score}</span>
+            </div>
+            <p class="preview">${escapeHtml(item.preview)}...</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function runSearch() {
+      const query = queryInput.value.trim();
+      if (!query) {
+        statusEl.textContent = 'Enter a query to search.';
+        queryInput.focus();
+        return;
+      }
+
+      searchBtn.disabled = true;
+      askBtn.disabled = true;
+      statusEl.textContent = 'Searching vector database...';
+      answerEl.hidden = true;
+      answerEl.textContent = '';
+      resultsEl.innerHTML = '';
+
+      try {
+        const response = await fetch('/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, n_results: 5 })
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+          statusEl.textContent = payload.error || 'Search failed.';
+          return;
+        }
+
+        statusEl.textContent = `Found ${payload.count} result(s) for: "${payload.query}"`;
+        renderResults(payload.results || []);
+      } catch (error) {
+        statusEl.textContent = 'Unable to reach search API. Make sure Flask is running.';
+      } finally {
+        searchBtn.disabled = false;
+        askBtn.disabled = false;
+      }
+    }
+
+    async function askQuestion() {
+      const query = queryInput.value.trim();
+      if (!query) {
+        statusEl.textContent = 'Enter a question first.';
+        queryInput.focus();
+        return;
+      }
+
+      searchBtn.disabled = true;
+      askBtn.disabled = true;
+      statusEl.textContent = 'Retrieving and drafting grounded answer...';
+      answerEl.hidden = true;
+      resultsEl.innerHTML = '';
+
+      try {
+        const response = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, n_results: 5 })
+        });
+
+        const payload = await response.json();
+        if (!response.ok) {
+          statusEl.textContent = payload.error || 'Answer generation failed.';
+          return;
+        }
+
+        answerEl.hidden = false;
+        answerEl.textContent = payload.answer || 'No answer available.';
+        statusEl.textContent = `Answer ready with ${payload.count} supporting source(s).`;
+        renderResults(payload.sources || []);
+      } catch (error) {
+        statusEl.textContent = 'Unable to reach API. Make sure Flask is running.';
+      } finally {
+        searchBtn.disabled = false;
+        askBtn.disabled = false;
+      }
+    }
+
+    searchBtn.addEventListener('click', runSearch);
+    askBtn.addEventListener('click', askQuestion);
+    queryInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        askQuestion();
+      }
+    });
+  </script>
+</body>
+</html>

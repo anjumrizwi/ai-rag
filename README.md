@@ -53,6 +53,10 @@ The web app runs at `http://localhost:5252/` with:
 - `POST /search` — `{ "query": "...", "n_results": 3 }` → ranked chunks with scores
 - `POST /ask` — `{ "query": "...", "n_results": 5 }` → a templated answer plus sources
 
+## .NET port
+
+A C#/.NET port of this project (ASP.NET Core + ONNX Runtime + a Chroma server) is in progress under [`dotnet/`](dotnet/README.md).
+
 ## Notes
 
 - `chroma_db/`, `.venv/`, and `docs/` are gitignored — the vector store and source documents are local-only and not committed.
