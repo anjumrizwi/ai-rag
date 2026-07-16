@@ -1,0 +1,12 @@
+QUERY:What is the journey date of BLR to deoghar?
+RESULT:docs/Haj-bihar-2024.pdf
+RESULT:docs/Haj-bihar-2024.pdf
+RESULT:docs/Haj-bihar-2024.pdf
+QUERY:Tell me the passenger name who is traveling from BLR to deoghar?
+RESULT:docs/Haj-bihar-2024.pdf
+RESULT:docs/Haj-bihar-2024.pdf
+RESULT:docs/Haj-bihar-2024.pdf
+QUERY:How many hours of journey from BLR to deoghar?
+RESULT:docs/BLR-Deoghar E-Ticket-7thApr2026.pdf
+RESULT:docs/BLR-Deoghar E-Ticket-7thApr2026.pdf
+RESULT:docs/Haj-bihar-2024.pdf

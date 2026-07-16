@@ -1,0 +1,55 @@
+
+#setup RAG system
+
+D:\ai-rag>python -m venv .venv
+
+D:\ai-rag>.venv\Scripts\Activate.ps1
+
+pip install uv 
+
+uv pip install chromadb sentence-transformers openai flask
+
+
+----------------------------------------------
+#Windows (PowerShell):
+--Task1:
+Set-Location D:\ai-rag
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install uv
+uv pip install chromadb sentence-transformers openai flask
+"READY" | Out-File -FilePath D:\ai-rag\rag-setup-complete.txt -Encoding utf8
+
+
+--Task2
+Set-Location D:\ai-rag\docs
+Get-ChildItem -Force
+(Get-ChildItem -Recurse -Filter *.md).Count
+(Get-ChildItem -Recurse -Filter *.md).Count | Out-File -FilePath D:\ai-rag\doc-count.txt -Encoding utf8
+
+--Task3
+>Set-Location D:\ai-rag
+>python init_vectordb.py  --Cant open
+
+>New-Item -Path .\init_vectordb.py -ItemType File -Force
+import chromadb
+from chromadb.config import Settings
+
+print(" Initializing AI Brain...")
+client = chromadb.PersistentClient(
+    path="./chroma_db",
+    settings=Settings(anonymized_telemetry=False)
+)
+
+collection = client.get_or_create_collection(
+    name="techcorp_docs",
+    metadata={"hnsw:space": "cosine"}
+)
+
+print(f" Brain Created: {collection.name}")
+print(f" Memories: {collection.count()}")
+print(" AI Brain Ready!")
+
+Ctr+c
+
+> Set-Location D:\ai-rag; python init_vectordb.py
